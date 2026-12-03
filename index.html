@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Práctica Interactiva de Francés: La Negación</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #0f766e;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 22px 20px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.16);
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.94rem;
+      opacity: 0.94;
+    }
+
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      background: #e0e7ff;
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .student-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .student-box h2 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .student-grid input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+    }
+
+    .char-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .char-btn {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .char-btn:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 11px 10px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+    }
+
+    .q-title {
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 0.98rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .option-item:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+
+    .option-item.selected {
+      background: #eff6ff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .option-item input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .status-msg.ok {
+      color: var(--ok-text);
+    }
+
+    .status-msg.err {
+      color: var(--err-text);
+    }
+
+    .corrections-box {
+      margin-top: 18px;
+      display: none;
+    }
+
+    .corrections-box.visible {
+      display: block;
+    }
+
+    .corr-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .corr-item.ok {
+      border-left: 5px solid #16a34a;
+      background: #f0fdf4;
+    }
+
+    .corr-item.err {
+      border-left: 5px solid #dc2626;
+      background: #fef2f2;
+    }
+
+    .corr-header {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .corr-item.ok .corr-header {
+      color: var(--ok-text);
+    }
+
+    .corr-item.err .corr-header {
+      color: var(--err-text);
+    }
+
+    .corr-obs {
+      margin-top: 6px;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Práctica Interactiva de Francés: La Negación</h1>
+      <p>4 actividades y 40 ejercicios — Selección simple de 3 opciones con verificación automática y observaciones al enviar a Drive.</p>
+    </header>
+
+    <div class="topbar">
+      <div class="stats">
+        <div class="stat-pill" id="stat-answered">Resueltos : 0 / 40</div>
+        <div class="stat-pill" id="stat-correct">Aciertos : 0 / 40</div>
+      </div>
+      <button class="btn btn-secondary" onclick="resetAll()">Reiniciar todo</button>
+    </div>
+
+    <div class="student-box">
+      <h2>Datos del estudiante para enviar resultados al docente</h2>
+      <div class="student-grid">
+        <input type="text" id="student-name" placeholder="Nombre y apellido *" />
+        <input type="text" id="student-section" placeholder="Correo electrónico o Sección *" />
+      </div>
+      <div class="char-bar">
+        <span>Insertar carácter :</span>
+        <button type="button" class="char-btn" onclick="insertChar('é')">é</button>
+        <button type="button" class="char-btn" onclick="insertChar('è')">è</button>
+        <button type="button" class="char-btn" onclick="insertChar('ê')">ê</button>
+        <button type="button" class="char-btn" onclick="insertChar('à')">à</button>
+        <button type="button" class="char-btn" onclick="insertChar('ç')">ç</button>
+        <button type="button" class="char-btn" onclick="insertChar('ù')">ù</button>
+        <button type="button" class="char-btn" onclick="insertChar('«')">«</button>
+        <button type="button" class="char-btn" onclick="insertChar('»')">»</button>
+      </div>
+      <button type="button" class="btn btn-accent" id="send-btn" onclick="sendToDrive()">Enviar resultados a Drive</button>
+      <div id="send-status" class="status-msg"></div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" onclick="switchTab('tab1', this)">Actividad 1: Preguntas negativas</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab2', this)">Actividad 2: Oui, Si y Non</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab3', this)">Actividad 3: Formas avanzadas</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab4', this)">Actividad 4: Posición verbal</button>
+    </div>
+
+    <section id="tab1" class="panel active"></section>
+    <section id="tab2" class="panel"></section>
+    <section id="tab3" class="panel"></section>
+    <section id="tab4" class="panel"></section>
+
+    <div id="corrections-panel" class="corrections-box"></div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzmD-2RpMjb6O_QlHNvKej1PQsbQaUTpITG0Ud8JClU5TOthv4QrSg3l_IWATF-mEHj/exec";
+
+    const act1Data = [
+      {
+        q: "1. Transforma en pregunta negativa: « Tu aimes le café ? »",
+        options: ["Tu n'aimes pas le café ?", "Tu aimes ne pas le café ?", "N'aimes-tu le café pas ?"],
+        ans: "Tu n'aimes pas le café ?",
+        obs: "En francés oral/estándar con entonación, « ne » se elide a « n' » ante vocal (« aimes ») y « pas » va tras el verbo conjugado."
+      },
+      {
+        q: "2. Transforma en pregunta negativa: « Il parle français ? »",
+        options: ["Il ne parle pas français ?", "Il parle ne pas français ?", "Ne parle-t-il français pas ?"],
+        ans: "Il ne parle pas français ?",
+        obs: "Ante consonante (« parle »), se usa « ne » + verbo + « pas »."
+      },
+      {
+        q: "3. Transforma en pregunta negativa con « est-ce que »: « Vous venez demain ? »",
+        options: ["Est-ce que vous ne venez pas demain ?", "Ne est-ce que vous venez pas demain ?", "Est-ce que vous venez ne pas demain ?"],
+        ans: "Est-ce que vous ne venez pas demain ?",
+        obs: "Con « est-ce que », la negación « ne ... pas » rodea al verbo conjugado (« ne venez pas »)."
+      },
+      {
+        q: "4. Transforma en pregunta negativa con inversión: « Elle a faim ? »",
+        options: ["N'a-t-elle pas faim ?", "N'a-elle pas faim ?", "A-t-elle ne pas faim ?"],
+        ans: "N'a-t-elle pas faim ?",
+        obs: "En inversión negativa, « ne » va antes del verbo invertido y « pas » después del pronombre; en 3.ª persona singular se añade « -t- »."
+      },
+      {
+        q: "5. Transforma en pregunta negativa: « Tu as compris la leçon ? »",
+        options: ["Tu n'as pas compris la leçon ?", "Tu n'as compris pas la leçon ?", "N'as-tu compris pas la leçon ?"],
+        ans: "Tu n'as pas compris la leçon ?",
+        obs: "En passé composé, « ne ... pas » rodea al auxiliar (« n'as pas ») y el participio (« compris ») queda después."
+      },
+      {
+        q: "6. Transforma en pregunta negativa: « Ils habitent ici ? »",
+        options: ["Ils n'habitent pas ici ?", "Ils habitent n'pas ici ?", "N'habitent-ils ici pas ?"],
+        ans: "Ils n'habitent pas ici ?",
+        obs: "« Habitent » empieza por vocal/h muda, por lo que « ne » se elide en « n' » y « pas » sigue al verbo."
+      },
+      {
+        q: "7. Transforma en pregunta negativa: « Nous partons aujourd'hui ? »",
+        options: ["Nous ne partons pas aujourd'hui ?", "Nous partons ne pas aujourd'hui ?", "Ne partons-nous aujourd'hui pas ?"],
+        ans: "Nous ne partons pas aujourd'hui ?",
+        obs: "« Partons » empieza por consonante: « ne partons pas »."
+      },
+      {
+        q: "8. Transforma en pregunta negativa: « Elle est fatiguée ? »",
+        options: ["Elle n'est pas fatiguée ?", "Elle est n'est pas fatiguée ?", "N'est-elle fatiguée pas ?"],
+        ans: "Elle n'est pas fatiguée ?",
+        obs: "Ante « est » (vocal), se usa « n'est pas »."
+      },
+      {
+        q: "9. Transforma en pregunta negativa: « Tu veux du thé ? »",
+        options: ["Tu ne veux pas du thé ?", "Tu veux ne pas du thé ?", "Ne veux-tu du thé pas ?"],
+        ans: "Tu ne veux pas du thé ?",
+        obs: "« Veux » empieza por consonante: « ne veux pas »."
+      },
+      {
+        q: "10. Transforma en pregunta negativa: « Vous avez des questions ? »",
+        options: ["Vous n'avez pas de questions ?", "Vous n'avez pas des questions ?", "N'avez-vous pas des questions ?"],
+        ans: "Vous n'avez pas de questions ?",
+        obs: "Tras una negación (« ne ... pas »), el artículo indefinido plural « des » suele pasar a « de » (« pas de questions »)."
+      }
+    ];
+
+    const act2Data = [
+      {
+        q: "1. « Tu parles espagnol ? » — Respuesta afirmativa:",
+        options: ["Oui, je parle espagnol.", "Si, je parle espagnol.", "Non, je parle espagnol."],
+        ans: "Oui, je parle espagnol.",
+        obs: "Ante una pregunta afirmativa, para confirmar se usa « Oui » (nunca « Si »)."
+      },
+      {
+        q: "2. « Tu ne parles pas espagnol ? » — Respuesta afirmativa (contradiciendo la negación):",
+        options: ["Si, je parle espagnol.", "Oui, je parle espagnol.", "Non, je parle espagnol."],
+        ans: "Si, je parle espagnol.",
+        obs: "Ante una pregunta negativa, para responder afirmativamente (« Sí, sí hablo ») se usa « Si »."
+      },
+      {
+        q: "3. « Il n'est pas là ? » — Respuesta afirmativa (sí está):",
+        options: ["Si, il est là.", "Oui, il est là.", "Non, si il est là."],
+        ans: "Si, il est là.",
+        obs: "Contradecir una pregunta negativa diciendo « sí » requiere « Si »."
+      },
+      {
+        q: "4. « Vous aimez le chocolat ? » — Respuesta negativa:",
+        options: ["Non, je n'aime pas le chocolat.", "Si, je n'aime pas le chocolat.", "Oui, je n'aime pas le chocolat."],
+        ans: "Non, je n'aime pas le chocolat.",
+        obs: "Para negar se responde con « Non » seguido de la oración negativa."
+      },
+      {
+        q: "5. « Tu n'as pas fini tes devoirs ? » — Respuesta afirmativa (sí los terminé):",
+        options: ["Si, j'ai fini mes devoirs.", "Oui, j'ai fini mes devoirs.", "Non, j'ai fini mes devoirs."],
+        ans: "Si, j'ai fini mes devoirs.",
+        obs: "Pregunta negativa + respuesta afirmativa = « Si »."
+      },
+      {
+        q: "6. « Elle vient ce soir ? » — Respuesta afirmativa:",
+        options: ["Oui, elle vient ce soir.", "Si, elle vient ce soir.", "Non, elle vient ce soir."],
+        ans: "Oui, elle vient ce soir.",
+        obs: "Pregunta positiva + respuesta afirmativa = « Oui »."
+      },
+      {
+        q: "7. « Vous ne comprenez pas ? » — Respuesta afirmativa (sí comprendo):",
+        options: ["Si, je comprends.", "Oui, je comprends.", "Non, je comprends."],
+        ans: "Si, je comprends.",
+        obs: "Pregunta negativa + respuesta afirmativa = « Si »."
+      },
+      {
+        q: "8. « Tu as un chien ? » — Respuesta negativa:",
+        options: ["Non, je n'ai pas de chien.", "Si, je n'ai pas de chien.", "Oui, je n'ai pas de chien."],
+        ans: "Non, je n'ai pas de chien.",
+        obs: "Respuesta negativa con « Non » y « ne ... pas de »."
+      },
+      {
+        q: "9. « Il ne mange pas de viande ? » — Respuesta afirmativa (sí come):",
+        options: ["Si, il mange de la viande.", "Oui, il mange de la viande.", "Non, il mange de la viande."],
+        ans: "Si, il mange de la viande.",
+        obs: "Pregunta negativa + respuesta afirmativa = « Si »."
+      },
+      {
+        q: "10. « Tu es prêt ? » — Respuesta afirmativa:",
+        options: ["Oui, je suis prêt.", "Si, je suis prêt.", "Non, je suis prêt."],
+        ans: "Oui, je suis prêt.",
+        obs: "Pregunta positiva + respuesta afirmativa = « Oui »."
+      }
+    ];
+
+    const act3Data = [
+      {
+        q: "1. Niega « Je regarde souvent la télé » (« ya no »):",
+        options: ["Je ne regarde plus la télé.", "Je ne regarde pas encore la télé.", "Je ne regarde jamais la télé."],
+        ans: "Je ne regarde plus la télé.",
+        obs: "« Ne ... plus » expresa que una acción o hábito ha terminado (« ya no »)."
+      },
+      {
+        q: "2. Niega « Il sort toujours le dimanche » (« nunca »):",
+        options: ["Il ne sort jamais le dimanche.", "Il ne sort plus le dimanche.", "Il ne sort rien le dimanche."],
+        ans: "Il ne sort jamais le dimanche.",
+        obs: "« Ne ... jamais » es el opuesto de « toujours / souvent » (« nunca »)."
+      },
+      {
+        q: "3. Niega « J'ai acheté quelque chose » (« nada »):",
+        options: ["Je n'ai rien acheté.", "Je n'ai personne acheté.", "Je n'ai plus acheté."],
+        ans: "Je n'ai rien acheté.",
+        obs: "« Ne ... rien » significa « nada »; en passé composé, « rien » va tras el auxiliar (« n'ai rien acheté »)."
+      },
+      {
+        q: "4. Niega « Quelqu'un a appelé » (« nadie »):",
+        options: ["Personne n'a appelé.", "Rien n'a appelé.", "Plus personne n'a appelé."],
+        ans: "Personne n'a appelé.",
+        obs: "Cuando « personne » funciona como sujeto, se coloca al inicio con « ne » ante el verbo (« Personne n'a appelé »)."
+      },
+      {
+        q: "5. Niega « Elle mange du poisson et de la viande » (« ni ... ni ... »):",
+        options: ["Elle ne mange ni poisson ni viande.", "Elle ne mange pas poisson ni viande.", "Elle mange ni poisson ni viande."],
+        ans: "Elle ne mange ni poisson ni viande.",
+        obs: "Con « ne ... ni ... ni ... » se omite el artículo partitivo (« du / de la ») delante de los elementos coordinados."
+      },
+      {
+        q: "6. Niega « Il a déjà terminé » (« todavía no »):",
+        options: ["Il n'a pas encore terminé.", "Il ne termine plus.", "Il n'a jamais terminé."],
+        ans: "Il n'a pas encore terminé.",
+        obs: "« Ne ... pas encore » expresa « todavía no »."
+      },
+      {
+        q: "7. Niega « Tu vois quelqu'un ? » (« a nadie »):",
+        options: ["Je ne vois personne.", "Je ne vois rien.", "Je ne vois plus."],
+        ans: "Je ne vois personne.",
+        obs: "Cuando « personne » es complemento, va después del verbo y « ne » antes del verbo (« ne vois personne »)."
+      },
+      {
+        q: "8. Niega « Nous avons tout compris » (« nada »):",
+        options: ["Nous n'avons rien compris.", "Nous n'avons personne compris.", "Nous n'avons jamais compris."],
+        ans: "Nous n'avons rien compris.",
+        obs: "« Tout » se nie con « ne ... rien » (« n'avons rien compris »)."
+      },
+      {
+        q: "9. Niega « Je travaille encore ici » (« ya no »):",
+        options: ["Je ne travaille plus ici.", "Je ne travaille jamais ici.", "Je ne travaille rien ici."],
+        ans: "Je ne travaille plus ici.",
+        obs: "« Ne ... plus » nie la continuidad (« ya no »)."
+      },
+      {
+        q: "10. Niega « Il fait toujours froid en hiver » (« nunca »):",
+        options: ["Il ne fait jamais froid en hiver.", "Il ne fait plus froid en hiver.", "Il ne fait rien froid en hiver."],
+        ans: "Il ne fait jamais froid en hiver.",
+        obs: "« Ne ... jamais » nie la frecuencia habitual (« nunca »)."
+      }
+    ];
+
+    const act4Data = [
+      {
+        q: "1. Posición en passé composé: « Tu as mangé » (nunca):",
+        options: ["Tu n'as jamais mangé.", "Tu as ne jamais mangé.", "Tu n'as mangé jamais."],
+        ans: "Tu n'as jamais mangé.",
+        obs: "En passé composé, « jamais » se coloca entre el auxiliar (« as ») y el participio (« mangé »)."
+      },
+      {
+        q: "2. Posición en passé composé: « Elle a vu quelque chose » (nada):",
+        options: ["Elle n'a rien vu.", "Elle a vu ne rien.", "Elle n'a vu rien."],
+        ans: "Elle n'a rien vu.",
+        obs: "En passé composé, « rien » va entre el auxiliar (« a ») y el participio (« vu »)."
+      },
+      {
+        q: "3. Posición con infinitivo: « Il faut sortir » (no):",
+        options: ["Il faut ne pas sortir.", "Il ne faut pas sortir.", "Il faut sortir ne pas."],
+        ans: "Il faut ne pas sortir.",
+        obs: "Cuando la negación afecta al infinitivo (« no salir »), « ne pas » se coloca junto antes del infinitivo (« ne pas sortir »)."
+      },
+      {
+        q: "4. Posición con futuro cercano: « Nous allons partir » (ya no):",
+        options: ["Nous n'allons plus partir.", "Nous allons ne plus partir.", "Nous allons partir plus."],
+        ans: "Nous n'allons plus partir.",
+        obs: "Con « aller + infinitivo », « ne ... plus » rodea al verbo conjugado « allons »."
+      },
+      {
+        q: "5. Posición con infinitivo: « On m'a dit de venir » (de no venir):",
+        options: ["On m'a dit de ne pas venir.", "On m'a dit ne pas de venir.", "On m'a dit de venir ne pas."],
+        ans: "On m'a dit de ne pas venir.",
+        obs: "Ante un infinitivo precedido de « de », « ne pas » va justo antes del verbo en infinitivo (« de ne pas venir »)."
+      },
+      {
+        q: "6. Posición en presente: « Ils veulent boire » (nada):",
+        options: ["Ils ne veulent rien boire.", "Ils veulent ne rien boire.", "Ils ne veulent boire rien."],
+        ans: "Ils ne veulent rien boire.",
+        obs: "Con verbo conjugado + infinitivo (« veulent boire »), « ne ... rien » rodea al verbo conjugado (« ne veulent rien »)."
+      },
+      {
+        q: "7. Posición en passé composé: « Vous avez déjà fini » (todavía no):",
+        options: ["Vous n'avez pas encore fini.", "Vous avez pas encore fini.", "Vous n'avez fini pas encore."],
+        ans: "Vous n'avez pas encore fini.",
+        obs: "En passé composé, « pas encore » se ubica entre el auxiliar (« avez ») y el participio (« fini »)."
+      },
+      {
+        q: "8. Posición con infinitivo: « Essaie de ne pas oublier » (elija la forma correcta):",
+        options: ["Essaie de ne pas oublier.", "Essaie ne pas de oublier.", "Essaie de oublier ne pas."],
+        ans: "Essaie de ne pas oublier.",
+        obs: "« De ne pas + infinitivo » es el orden correcto para negar una acción en infinitivo."
+      },
+      {
+        q: "9. Posición en presente: « Je peux venir » (no):",
+        options: ["Je ne peux pas venir.", "Je peux ne pas venir.", "Je ne peux venir pas."],
+        ans: "Je ne peux pas venir.",
+        obs: "Con verbo modal conjugado (« peux »), « ne ... pas » rodea a « peux »."
+      },
+      {
+        q: "10. Posición en passé composé: « Elle est déjà arrivée » (todavía no):",
+        options: ["Elle n'est pas encore arrivée.", "Elle est pas encore arrivée.", "Elle n'est arrivée pas encore."],
+        ans: "Elle n'est pas encore arrivée.",
+        obs: "Con auxiliar « être » en passé composé, « pas encore » se sitúa entre el auxiliar (« est ») y el participio (« arrivée »)."
+      }
+    ];
+
+    const allActivities = [
+      { id: "tab1", name: "Actividad 1: Preguntas negativas", items: act1Data },
+      { id: "tab2", name: "Actividad 2: Oui, Si y Non", items: act2Data },
+      { id: "tab3", name: "Actividad 3: Formas avanzadas", items: act3Data },
+      { id: "tab4", name: "Actividad 4: Posición verbal", items: act4Data }
+    ];
+
+    let lastFocusedInput = null;
+    document.addEventListener("focusin", (e) => {
+      if (e.target && e.target.tagName === "INPUT" && e.target.type === "text") {
+        lastFocusedInput = e.target;
+      }
+    });
+
+    function insertChar(ch) {
+      if (!lastFocusedInput) {
+        lastFocusedInput = document.getElementById("student-name");
+      }
+      const el = lastFocusedInput;
+      const start = el.selectionStart ?? el.value.length;
+      const end = el.selectionEnd ?? el.value.length;
+      el.value = el.value.slice(0, start) + ch + el.value.slice(end);
+      el.focus();
+      el.setSelectionRange(start + ch.length, start + ch.length);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function deterministicShuffle(arr, seed) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = (seed * 11 + i * 7) % (i + 1);
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function renderActivities() {
+      allActivities.forEach((act, actIdx) => {
+        const container = document.getElementById(act.id);
+        container.innerHTML = act.items.map((item, qIdx) => {
+          const name = `q-${actIdx}-${qIdx}`;
+          const shuffled = deterministicShuffle(item.options, (actIdx + 1) * 19 + qIdx * 3);
+          return `
+            <div class="card">
+              <div class="q-title">${escapeHtml(item.q)}</div>
+              <div class="options-list">
+                ${shuffled.map((opt, optIdx) => `
+                  <label class="option-item" onclick="selectOption(this)">
+                    <input type="radio" name="${name}" value="${escapeHtml(opt)}" onchange="updateStats()" />
+                    <span>${String.fromCharCode(65 + optIdx)}) ${escapeHtml(opt)}</span>
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+      });
+    }
+
+    function selectOption(labelEl) {
+      const list = labelEl.closest(".options-list");
+      if (!list) return;
+      list.querySelectorAll(".option-item").forEach(el => el.classList.remove("selected"));
+      labelEl.classList.add("selected");
+    }
+
+    function evaluateAll() {
+      let answered = 0;
+      let correct = 0;
+      const details = [];
+      const feedback = [];
+
+      allActivities.forEach((act, actIdx) => {
+        act.items.forEach((item, qIdx) => {
+          const name = `q-${actIdx}-${qIdx}`;
+          const checked = document.querySelector(`input[name="${name}"]:checked`);
+          const selectedVal = checked ? checked.value.trim() : "";
+          if (selectedVal) answered++;
+          const isCorrect = selectedVal === item.ans;
+          if (isCorrect) correct++;
+
+          details.push({
+            activity: act.name,
+            exerciseNumber: qIdx + 1,
+            prompt: item.q,
+            studentAnswer: selectedVal || "(sin responder)",
+            isCorrect
+          });
+
+          feedback.push({
+            activity: act.name,
+            exerciseNumber: qIdx + 1,
+            prompt: item.q,
+            studentAnswer: selectedVal || "(sin responder)",
+            expected: item.ans,
+            obs: item.obs,
+            isCorrect
+          });
+        });
+      });
+
+      return { answered, correct, total: 40, details, feedback };
+    }
+
+    function updateStats() {
+      const { answered, correct, total } = evaluateAll();
+      document.getElementById("stat-answered").textContent = `Resueltos : ${answered} / ${total}`;
+      document.getElementById("stat-correct").textContent = `Aciertos : ${correct} / ${total}`;
+    }
+
+    function renderCorrections(feedback) {
+      const panel = document.getElementById("corrections-panel");
+      panel.innerHTML = `
+        <div class="card">
+          <h3 style="margin-bottom: 12px; color: var(--primary-dark);">Corrección y observaciones por pregunta</h3>
+          ${feedback.map(f => `
+            <div class="corr-item ${f.isCorrect ? "ok" : "err"}">
+              <div class="corr-header">${escapeHtml(f.activity)} — Pregunta ${f.exerciseNumber} : ${f.isCorrect ? "Correcta" : "A corregir"}</div>
+              <div><strong>Pregunta :</strong> ${escapeHtml(f.prompt)}</div>
+              <div><strong>Tu respuesta :</strong> ${escapeHtml(f.studentAnswer)}</div>
+              ${!f.isCorrect ? `<div><strong>Respuesta correcta :</strong> ${escapeHtml(f.expected)}</div>` : ""}
+              <div class="corr-obs"><strong>Observación :</strong> ${escapeHtml(f.obs)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      panel.className = "corrections-box visible";
+    }
+
+    async function sendToDrive() {
+      const nameInput = document.getElementById("student-name");
+      const sectionInput = document.getElementById("student-section");
+      const statusEl = document.getElementById("send-status");
+      const btn = document.getElementById("send-btn");
+
+      const studentName = nameInput.value.trim();
+      const studentSection = sectionInput.value.trim();
+
+      if (!studentName || !studentSection) {
+        statusEl.className = "status-msg err";
+        statusEl.textContent = "Por favor completa tu nombre y apellido y tu correo o sección antes de enviar.";
+        return;
+      }
+
+      const { answered, correct, total, details, feedback } = evaluateAll();
+      updateStats();
+      renderCorrections(feedback);
+
+      const summaryText = [
+        "PRÁCTICA INTERACTIVA DE FRANCÉS : LA NEGACIÓN (40 EJERCICIOS)",
+        `Estudiante : ${studentName}`,
+        `Correo / Sección : ${studentSection}`,
+        `Resueltos : ${answered} / ${total}`,
+        `Aciertos : ${correct} / ${total}`
+      ].join("\n");
+
+      const payload = {
+        studentName: `${studentName} (${studentSection})`,
+        scoreText: `${correct} / ${total}`,
+        act1Score: `${details.filter(d => d.activity.startsWith("Actividad 1") && d.isCorrect).length} / 10`,
+        act2Score: `${details.filter(d => d.activity.startsWith("Actividad 2") && d.isCorrect).length} / 10`,
+        act3Score: `${details.filter(d => d.activity.startsWith("Actividad 3") && d.isCorrect).length} / 10`,
+        vocabScore: `${details.filter(d => d.activity.startsWith("Actividad 4") && d.isCorrect).length} / 10`,
+        summaryText,
+        answersDetail: details
+      };
+
+      btn.disabled = true;
+      btn.textContent = "Enviando...";
+      statusEl.className = "status-msg";
+      statusEl.textContent = "Verificando respuestas y enviando resultados a Drive...";
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        statusEl.className = "status-msg ok";
+        statusEl.textContent = `Resultados verificados y enviados a Drive (${correct} / ${total} aciertos). Revisa las observaciones de cada pregunta abajo.`;
+      } catch (err) {
+        statusEl.className = "status-msg err";
+        statusEl.textContent = "Ocurrió un error al enviar a Drive. Revisa tu conexión e inténtalo de nuevo.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Enviar resultados a Drive";
+      }
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function resetAll() {
+      document.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; });
+      document.querySelectorAll(".option-item").forEach(el => el.classList.remove("selected"));
+      document.getElementById("corrections-panel").className = "corrections-box";
+      document.getElementById("corrections-panel").innerHTML = "";
+      document.getElementById("send-status").textContent = "";
+      updateStats();
+    }
+
+    renderActivities();
+    updateStats();
+  </script>
+</body>
+</html>
